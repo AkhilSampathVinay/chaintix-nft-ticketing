@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChainTix – NFT Event Ticketing</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Web3.js library -->
+  <script src="https://cdn.jsdelivr.net/npm/web3@4.16.0/dist/web3.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">🎟️ ChainTix <span>NFT Event Ticketing on Sepolia</span></div>
+    <div class="wallet">
+      <span id="accountLabel">Not connected</span>
+      <button id="connectBtn" onclick="connectWallet()">Connect MetaMask</button>
+    </div>
+  </header>
+
+  <div id="status" class="status hidden"></div>
+
+  <main>
+    <!-- 1. Browse & buy -->
+    <section class="card wide">
+      <div class="section-head">
+        <h2>Upcoming Events</h2>
+        <button class="secondary" onclick="refreshAll()">↻ Refresh</button>
+      </div>
+      <div id="eventsList" class="grid"><p class="muted">Connect your wallet to see events.</p></div>
+    </section>
+
+    <!-- 2. My tickets -->
+    <section class="card wide">
+      <h2>My Tickets (NFTs)</h2>
+      <div id="myTickets" class="grid"><p class="muted">Connect your wallet to see your tickets.</p></div>
+    </section>
+
+    <!-- 3. Create an event -->
+    <section class="card">
+      <h2>Create an Event <small>(organizer)</small></h2>
+      <label>Event name <input id="evName" placeholder="UAB Spring Concert" /></label>
+      <label>Venue <input id="evVenue" placeholder="Bartow Arena" /></label>
+      <label>Date &amp; time <input id="evDate" type="datetime-local" /></label>
+      <label>Ticket price (ETH) <input id="evPrice" type="number" step="0.0001" min="0" placeholder="0.001" /></label>
+      <label>Number of tickets <input id="evMax" type="number" min="1" placeholder="100" /></label>
+      <button onclick="createNewEvent()">Create Event</button>
+    </section>
+
+    <!-- 4. Door check-in -->
+    <section class="card">
+      <h2>Door Check-In <small>(organizer)</small></h2>
+      <label>Ticket ID <input id="vTokenId" type="number" min="1" placeholder="1" /></label>
+      <label>Attendee wallet address <input id="vHolder" placeholder="0x..." /></label>
+      <div class="row">
+        <button class="secondary" onclick="verifyTicket()">Verify Ticket</button>
+        <button onclick="markUsed()">Check In (Mark Used)</button>
+      </div>
+      <div id="verifyResult"></div>
+    </section>
+  </main>
+
+  <footer>
+    Contract: <a id="contractLink" target="_blank" rel="noopener"></a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

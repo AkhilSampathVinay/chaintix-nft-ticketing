@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Secrets - NEVER commit private keys or seed phrases
+.env
+*.key
+secrets.*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Office temp files
+~$*
+
+# Hardhat build output
+cache/
+artifacts/
+typechain-types/
+coverage/
