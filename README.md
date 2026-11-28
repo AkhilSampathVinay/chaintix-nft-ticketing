@@ -25,6 +25,7 @@ ChainTix is a decentralized application (dApp) for selling and verifying event t
 - **Buy tickets:** pay ETH; a unique ERC-721 NFT is minted to your wallet and the payment goes straight to the organizer
 - **My Tickets:** see every ticket NFT your wallet owns, with a link to view it on Etherscan
 - **Transfer tickets:** send a ticket to a friend's wallet
+- **Organizer dashboard:** totals for your events (tickets sold, ETH earned, guests checked in), per-event progress bars, pause/resume sales, and a guest list with one-click check-in
 - **Door check-in:** the organizer verifies that a wallet owns the ticket, then marks it used
 - **Rules enforced by the smart contract:**
   - wrong payment amounts are rejected
@@ -32,6 +33,9 @@ ChainTix is a decentralized application (dApp) for selling and verifying event t
   - only the event's organizer can check tickets in
   - used tickets can't be transferred or resold
   - each wallet can buy at most **4 tickets per event** (anti-scalping)
+- **Ember, the help assistant:** a chat box that answers common questions and reads live data from the smart contract (events and tickets left, your tickets, your balance). It is rule-based, so it needs no API key.
+- **Help & support panel:** FAQs, chat, and email support with a pre-filled problem report.
+- **Live stats:** the page header shows events and tickets issued, read from the contract.
 - **On-chain NFT artwork and metadata:** `tokenURI()` generates each ticket's image and details on the blockchain itself, so MetaMask and Etherscan can display the ticket with no server or IPFS needed. The status changes from "Valid" to "Used" after check-in.
 
 ![NFT ticket artwork](docs/images/nft-ticket-preview.png)
@@ -81,7 +85,9 @@ chaintix/
 ├── index.html             # Web page layout
 ├── style.css              # Styling
 ├── app.js                 # Web3.js logic + contract ABI
-├── docs/images/           # Screenshots for README / report
+├── assistant.js           # Ember chat assistant, help panel, live stats
+├── organizer.js           # Organizer dashboard (sales, earnings, guest list)
+├── docs/images/           # Dragon art, screenshots for README / report
 ├── report/                # Final report, slides, declaration worksheet
 └── README.md
 ```
