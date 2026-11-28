@@ -3,66 +3,231 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChainTix – NFT Event Ticketing</title>
+  <title>ChainTix – The Blazer box office on the blockchain</title>
+  <meta name="description" content="Buy, send and check in campus event tickets that are NFTs on the Ethereum Sepolia testnet. Go Blazers!" />
+
+  <!-- Fonts (falls back to system fonts if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="style.css" />
   <!-- Web3.js library -->
   <script src="https://cdn.jsdelivr.net/npm/web3@4.16.0/dist/web3.min.js"></script>
 </head>
 <body>
-  <header>
-    <div class="brand">🎟️ ChainTix <span>NFT Event Ticketing on Sepolia</span></div>
-    <div class="wallet">
-      <span id="accountLabel">Not connected</span>
-      <button id="connectBtn" onclick="connectWallet()">Connect MetaMask</button>
+  <a class="skip-link" href="#events-title">Skip to events</a>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 32" aria-hidden="true">
+          <path d="M4 2h40a2 2 0 0 1 2 2v7a5 5 0 0 0 0 10v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a5 5 0 0 0 0-10V4a2 2 0 0 1 2-2z" />
+          <line x1="33" y1="6" x2="33" y2="26" />
+        </svg>
+        <div>
+          <span class="brand-name">ChainTix</span>
+          <span class="brand-tag">The Blazer box office</span>
+        </div>
+      </div>
+
+      <div class="wallet">
+        <button id="helpBtn" class="btn btn-header" type="button">Help</button>
+        <span id="accountLabel" class="wallet-address">Not connected</span>
+        <button id="connectBtn" class="btn btn-gold" onclick="connectWallet()">Connect MetaMask</button>
+      </div>
     </div>
+
+    <!-- ================= Hero ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <span class="hero-stamp">Go Blazers!</span>
+        <h1 id="hero-title">Every Blazer event, one wallet away.</h1>
+        <p class="hero-lead">
+          Every ChainTix ticket is an NFT on Ethereum. Buy it in seconds, pass it to a friend,
+          and get checked in at the door, with the rules enforced by a smart contract.
+        </p>
+        <div class="hero-actions">
+          <a href="#events-title" class="btn btn-gold btn-lg">Browse events</a>
+          <button id="heroHowBtn" class="btn btn-header btn-lg" type="button">How it works</button>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>Events</dt><dd id="statEvents">–</dd></div>
+          <div><dt>Tickets issued</dt><dd id="statTickets">–</dd></div>
+          <div><dt>Network</dt><dd>Sepolia</dd></div>
+        </dl>
+        <p id="statsNote" class="hero-note">Connect MetaMask to see live numbers.</p>
+      </div>
+      <img class="hero-dragon" src="docs/images/dragon.svg" alt="A gold dragon breathing fire" width="420" height="340" />
+    </section>
   </header>
 
-  <div id="status" class="status hidden"></div>
+  <div id="status" class="status hidden" role="status" aria-live="polite"></div>
 
-  <main>
+  <main class="page">
     <!-- 1. Browse & buy -->
-    <section class="card wide">
-      <div class="section-head">
-        <h2>Upcoming Events</h2>
-        <button class="secondary" onclick="refreshAll()">↻ Refresh</button>
+    <section class="block" aria-labelledby="events-title">
+      <div class="block-head">
+        <div>
+          <h2 id="events-title">Upcoming events</h2>
+          <p class="block-intro">Pick an event and buy a ticket. It arrives in your wallet as an NFT.</p>
+        </div>
+        <button class="btn btn-quiet" onclick="refreshAll()">Refresh</button>
       </div>
-      <div id="eventsList" class="grid"><p class="muted">Connect your wallet to see events.</p></div>
+      <div id="eventsList" class="ticket-grid">
+        <p class="muted">Connect your wallet to see events.</p>
+      </div>
     </section>
 
     <!-- 2. My tickets -->
-    <section class="card wide">
-      <h2>My Tickets (NFTs)</h2>
-      <div id="myTickets" class="grid"><p class="muted">Connect your wallet to see your tickets.</p></div>
-    </section>
-
-    <!-- 3. Create an event -->
-    <section class="card">
-      <h2>Create an Event <small>(organizer)</small></h2>
-      <label>Event name <input id="evName" placeholder="UAB Spring Concert" /></label>
-      <label>Venue <input id="evVenue" placeholder="Bartow Arena" /></label>
-      <label>Date &amp; time <input id="evDate" type="datetime-local" /></label>
-      <label>Ticket price (ETH) <input id="evPrice" type="number" step="0.0001" min="0" placeholder="0.001" /></label>
-      <label>Number of tickets <input id="evMax" type="number" min="1" placeholder="100" /></label>
-      <button onclick="createNewEvent()">Create Event</button>
-    </section>
-
-    <!-- 4. Door check-in -->
-    <section class="card">
-      <h2>Door Check-In <small>(organizer)</small></h2>
-      <label>Ticket ID <input id="vTokenId" type="number" min="1" placeholder="1" /></label>
-      <label>Attendee wallet address <input id="vHolder" placeholder="0x..." /></label>
-      <div class="row">
-        <button class="secondary" onclick="verifyTicket()">Verify Ticket</button>
-        <button onclick="markUsed()">Check In (Mark Used)</button>
+    <section class="block" aria-labelledby="tickets-title">
+      <div class="block-head">
+        <div>
+          <h2 id="tickets-title">My tickets</h2>
+          <p class="block-intro">Tickets owned by the connected wallet. You can send an unused ticket to a friend.</p>
+        </div>
       </div>
-      <div id="verifyResult"></div>
+      <div id="myTickets" class="ticket-grid">
+        <p class="muted">Connect your wallet to see your tickets.</p>
+      </div>
+    </section>
+
+    <!-- 3 + 4. Organizer tools -->
+    <section class="organizer" aria-labelledby="organizer-title">
+      <div class="block-head">
+        <div>
+          <h2 id="organizer-title">Organizer dashboard</h2>
+          <p class="block-intro">Track sales, earnings and check-ins for the events you create, and manage the door.</p>
+        </div>
+      </div>
+
+      <div id="orgDashboard" class="dash">
+        <p class="muted">Connect your wallet to see the events you organize.</p>
+      </div>
+
+      <div class="organizer-grid">
+        <form class="panel" onsubmit="event.preventDefault(); createNewEvent();">
+          <h3>Create an event</h3>
+          <p class="panel-intro">You become the organizer and receive the ticket payments.</p>
+
+          <label>Event name
+            <input id="evName" placeholder="UAB Spring Concert" autocomplete="off" />
+          </label>
+          <label>Venue
+            <input id="evVenue" placeholder="Bartow Arena" autocomplete="off" />
+          </label>
+          <label>Date and time
+            <input id="evDate" type="datetime-local" />
+          </label>
+          <div class="field-pair">
+            <label>Ticket price (ETH)
+              <input id="evPrice" type="number" step="0.0001" min="0" placeholder="0.001" />
+            </label>
+            <label>Number of tickets
+              <input id="evMax" type="number" min="1" placeholder="100" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-green">Create event</button>
+        </form>
+
+        <form class="panel panel-door" onsubmit="event.preventDefault(); verifyTicket();">
+          <h3>Door check-in</h3>
+          <p class="panel-intro">Check that the guest's wallet owns the ticket, then check it in so it can't be used again.</p>
+
+          <label>Ticket number
+            <input id="vTokenId" type="number" min="1" placeholder="1" />
+          </label>
+          <label>Guest's wallet address
+            <input id="vHolder" placeholder="0x…" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-quiet">Verify ticket</button>
+            <button type="button" class="btn btn-green" onclick="markUsed()">Check in</button>
+          </div>
+          <div id="verifyResult" class="verify-result" aria-live="polite"></div>
+        </form>
+      </div>
     </section>
   </main>
 
-  <footer>
-    Contract: <a id="contractLink" target="_blank" rel="noopener"></a>
+  <footer class="site-footer">
+    <p class="footer-cheer">Go Blazers!</p>
+    <p>Smart contract on Sepolia: <a id="contractLink" target="_blank" rel="noopener"></a></p>
+    <p>ChainTix, a blockchain final project. Not an official UAB service.</p>
   </footer>
 
+  <!-- ================= Ember chat assistant ================= -->
+  <button id="chatLauncher" class="chat-launcher" type="button" aria-expanded="false" aria-controls="chatPanel">
+    <img src="docs/images/dragon.svg" alt="" width="40" height="32" />
+    <span>Ask Ember</span>
+  </button>
+
+  <section id="chatPanel" class="chat-panel" hidden aria-label="Ember, the ChainTix help assistant">
+    <div class="chat-head">
+      <img src="docs/images/dragon.svg" alt="" width="52" height="42" />
+      <div>
+        <p class="chat-title">Ember</p>
+        <p class="chat-sub">ChainTix helper. Reads live ticket data.</p>
+      </div>
+      <button id="chatClose" class="chat-close" type="button" aria-label="Close chat">×</button>
+    </div>
+    <div id="chatLog" class="chat-log" aria-live="polite"></div>
+    <div id="chatChips" class="chat-chips"></div>
+    <form id="chatForm" class="chat-form">
+      <label class="visually-hidden" for="chatInput">Ask Ember a question</label>
+      <input id="chatInput" placeholder="Ask about events, tickets, your wallet…" autocomplete="off" />
+      <button type="submit" class="btn btn-green">Send</button>
+    </form>
+  </section>
+
+  <!-- ================= Help & support ================= -->
+  <dialog id="supportDialog" class="support" aria-labelledby="support-title">
+    <div class="support-head">
+      <h2 id="support-title">Help and support</h2>
+      <button id="supportClose" class="chat-close" type="button" aria-label="Close help">×</button>
+    </div>
+
+    <div class="support-actions">
+      <button id="supportChat" class="support-card" type="button">
+        <strong>Chat with Ember</strong>
+        <span>Instant answers, and live info about events and your tickets.</span>
+      </button>
+      <a id="supportEmail" class="support-card" href="#">
+        <strong>Email support</strong>
+        <span>Write to the ChainTix team at <em id="supportEmailText"></em></span>
+      </a>
+      <a id="supportReport" class="support-card" href="#">
+        <strong>Report a problem</strong>
+        <span>Opens an email with your wallet and browser details filled in.</span>
+      </a>
+    </div>
+
+    <h3 class="faq-title">Common questions</h3>
+    <details>
+      <summary>Do I need real money?</summary>
+      <p>No. ChainTix runs on the Sepolia test network, where ETH is free. Get some from a Sepolia faucet.</p>
+    </details>
+    <details>
+      <summary>Why does MetaMask ask me to confirm?</summary>
+      <p>Buying, sending and checking in change data on the blockchain, so your wallet signs them and pays a small gas fee. Looking at tickets is free.</p>
+    </details>
+    <details>
+      <summary>Can I give my ticket to a friend?</summary>
+      <p>Yes. Under My tickets, paste their wallet address and click Transfer Ticket. Used tickets can't be transferred.</p>
+    </details>
+    <details>
+      <summary>How many tickets can I buy?</summary>
+      <p>Up to 4 per wallet for each event, to keep tickets fair for everyone.</p>
+    </details>
+    <details>
+      <summary>Can I get a refund?</summary>
+      <p>Not yet. Payments go straight to the organizer, so contact them, or email our support team.</p>
+    </details>
+  </dialog>
+
   <script src="app.js"></script>
+  <script src="assistant.js"></script>
+  <script src="organizer.js"></script>
 </body>
 </html>
