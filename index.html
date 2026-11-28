@@ -33,6 +33,7 @@
       </div>
 
       <div class="wallet">
+        <button id="activityBtn" class="btn btn-header" type="button" aria-expanded="false" aria-controls="activityPanel">Behind the scenes</button>
         <button id="helpBtn" class="btn btn-header" type="button">Help</button>
         <span id="accountLabel" class="wallet-address">Not connected</span>
         <button id="connectBtn" class="btn btn-gold" onclick="connectWallet()">Connect MetaMask</button>
@@ -181,6 +182,25 @@
     </form>
   </section>
 
+  <!-- ================= Behind the scenes (blockchain activity log) ================= -->
+  <section id="activityPanel" class="activity" hidden aria-labelledby="activity-title">
+    <div class="activity-head">
+      <div>
+        <h2 id="activity-title">Behind the scenes</h2>
+        <p class="activity-sub">
+          Every call from this page to the smart contract, as it happens.
+          <span class="act-key act-read">READ</span> is free.
+          <span class="act-key act-sign">WRITE</span> needs your signature and gas.
+        </p>
+      </div>
+      <div class="activity-buttons">
+        <button id="activityClear" class="btn btn-header btn-sm" type="button">Clear</button>
+        <button id="activityClose" class="chat-close" type="button" aria-label="Close behind the scenes">×</button>
+      </div>
+    </div>
+    <ol id="activityLog" class="activity-log" aria-live="polite"></ol>
+  </section>
+
   <!-- ================= Help & support ================= -->
   <dialog id="supportDialog" class="support" aria-labelledby="support-title">
     <div class="support-head">
@@ -229,5 +249,6 @@
   <script src="app.js"></script>
   <script src="assistant.js"></script>
   <script src="organizer.js"></script>
+  <script src="activity.js"></script>
 </body>
 </html>

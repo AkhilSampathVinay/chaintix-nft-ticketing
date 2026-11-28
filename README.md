@@ -35,6 +35,7 @@ ChainTix is a decentralized application (dApp) for selling and verifying event t
   - each wallet can buy at most **4 tickets per event** (anti-scalping)
 - **Ember, the help assistant:** a chat box that answers common questions and reads live data from the smart contract (events and tickets left, your tickets, your balance). It is rule-based, so it needs no API key.
 - **Help & support panel:** FAQs, chat, and email support with a pre-filled problem report.
+- **Behind the scenes panel:** a live log of every call the page makes to the smart contract: free reads, transactions being signed, sent and mined (block, gas, Etherscan link), the events the contract emits, and the reason when the contract rejects something
 - **Live stats:** the page header shows events and tickets issued, read from the contract.
 - **On-chain NFT artwork and metadata:** `tokenURI()` generates each ticket's image and details on the blockchain itself, so MetaMask and Etherscan can display the ticket with no server or IPFS needed. The status changes from "Valid" to "Used" after check-in.
 
@@ -87,6 +88,7 @@ chaintix/
 ├── app.js                 # Web3.js logic + contract ABI
 ├── assistant.js           # Ember chat assistant, help panel, live stats
 ├── organizer.js           # Organizer dashboard (sales, earnings, guest list)
+├── activity.js            # Behind the scenes: live blockchain activity log
 ├── docs/images/           # Dragon art, screenshots for README / report
 ├── report/                # Final report, slides, declaration worksheet
 └── README.md

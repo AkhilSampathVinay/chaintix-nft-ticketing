@@ -728,3 +728,116 @@ input::placeholder { color: #9aa8a0; }
   .dash-summary div:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, 0.14); }
   .dash-event { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* =====================================================================
+   Behind the scenes: blockchain activity log (bottom drawer)
+   ===================================================================== */
+
+.activity {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: 38vh;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  background: #0c2a20;
+  color: #e6f0eb;
+  border-top: 4px solid var(--gold-500);
+  box-shadow: 0 -10px 30px rgba(15, 59, 44, 0.3);
+}
+.activity[hidden] { display: none; }
+body.activity-open { padding-bottom: 38vh; }
+body.activity-open .chat-launcher,
+body.activity-open .chat-panel { bottom: calc(38vh + 16px); }
+body.activity-open .chat-panel { height: min(460px, calc(62vh - 40px)); }
+
+.activity-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 24px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.activity-head h2 { color: var(--gold-500); font-size: 1.3rem; }
+.activity-sub { margin: 4px 0 0; font-size: 0.88rem; color: #a9c7b9; }
+.activity-buttons { display: flex; align-items: center; gap: 6px; }
+
+.activity-log {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 8px 24px 14px;
+}
+.act {
+  display: grid;
+  grid-template-columns: 100px 92px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.act-time { font-size: 0.82rem; color: #7fa594; font-variant-numeric: tabular-nums; padding-top: 3px; }
+.act-label,
+.act-key {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #24493b;
+  color: #cfe3d9;
+}
+.act-key { padding: 1px 6px; margin: 0 2px; }
+.act-body { min-width: 0; }
+.act-text { margin: 0; font-size: 0.98rem; color: #fff; }
+.act-code {
+  display: block;
+  margin-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  color: #9fd3bb;
+  word-break: break-all;
+}
+.act-note { margin: 3px 0 0; font-size: 0.86rem; color: #a9c7b9; }
+.act-note a { color: var(--gold-500); margin-left: 6px; }
+.act-result { color: #f6d36b; font-weight: 700; }
+.act-count { color: #7fa594; font-weight: 700; }
+.act-items { margin: 4px 0 0; padding-left: 18px; font-size: 0.9rem; color: #cfe3d9; columns: 2; column-gap: 28px; }
+.act-items li { break-inside: avoid; margin-bottom: 2px; }
+@media (max-width: 900px) { .act-items { columns: 1; } }
+
+/* colour per kind / stage */
+.act-read .act-label, .act-key.act-read { background: #1f4a6b; color: #cfe7ff; }
+.act-sign .act-label, .act-key.act-sign { background: var(--gold-500); color: var(--green-900); }
+.act-sent .act-label { background: #8a6a12; color: #fff3c4; }
+.act-mined .act-label { background: #2f8f5b; color: #fff; }
+.act-event .act-label { background: #4b4fb8; color: #fff; }
+.act-rejected .act-label, .act-rejected-plain .act-label { background: var(--red-700); color: #fff; }
+.act-connect .act-label { background: #e6f0eb; color: var(--green-900); }
+.act-event .act-text { color: #d9dcff; }
+
+.act-divider {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #7fa594;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+}
+.act-empty { color: #a9c7b9; padding: 14px 0; }
+
+@media (max-width: 700px) {
+  .act { grid-template-columns: 64px 1fr; }
+  .act-time { grid-row: span 2; }
+  .act-body { grid-column: 2; }
+  .activity-head { padding: 10px 14px; }
+  .activity-log { padding: 6px 14px 12px; }
+  #activityBtn { display: none; }
+}
