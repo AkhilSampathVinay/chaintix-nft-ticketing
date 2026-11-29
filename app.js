@@ -887,9 +887,25 @@ function requireConnection() {
 
 async function refreshAll() {
   if (!requireConnection()) return;
-  await Promise.all([loadEvents(), loadMyTickets()]);
+    await Promise.all([loadEvents(), loadMyTickets(), showBalance()]);
 }
-
+// Show the connected wallet's ETH balance next to the address in the header
+async function showBalance() {
+  try {
+    const wei = await web3.eth.getBalance(account);                       // read, free
+    const eth = Number(web3.utils.fromWei(wei, "ether")).toFixed(4);     // wei -> ETH
+    let el = document.getElementById("balanceLabel");
+    if (!el) {
+      el = document.createElement("span");
+      el.id = "balanceLabel";
+      el.style.marginLeft = "8px";
+      document.getElementById("accountLabel").insertAdjacentElement("afterend", el);
+    }
+    el.textContent = eth + " ETH";
+  } catch (err) {
+    console.error("Could not load balance:", err);
+  }
+}
 // ---------------------------------------------------------------------
 //  READ data from the blockchain (.call() - free, no gas)
 // ---------------------------------------------------------------------
