@@ -3,7 +3,7 @@
 // =====================================================================
 
 // 1) After deploying in Remix, paste your contract address here:
-const CONTRACT_ADDRESS = "PASTE_YOUR_CONTRACT_ADDRESS_HERE";
+const CONTRACT_ADDRESS = "0xea0Bbd0bd46111016d8805DbB6046c40EF28b36b";
 
 // Sepolia testnet chain id (11155111 in hex)
 const SEPOLIA_CHAIN_ID = "0xaa36a7";
