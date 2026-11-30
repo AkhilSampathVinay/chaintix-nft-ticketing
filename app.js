@@ -1061,17 +1061,20 @@ async function transferTicket(tokenId) {
 async function markUsed() {
   if (!requireConnection()) return;
   const tokenId = document.getElementById("vTokenId").value;
-  if (!tokenId) {
-    showStatus("Enter a ticket ID.", "error");
+  const holder = document.getElementById("vHolder").value.trim();
+  if (!tokenId || !web3.utils.isAddress(holder)) {
+    showStatus("Enter the ticket number and the guest's wallet address first.", "error");
+    return;
+  }
+  // Only check in if this wallet really owns an unused ticket
+  const r = await contract.methods.verifyTicket(tokenId, holder).call();
+  if (!r.valid) {
+    showStatus(`Check-in blocked: this wallet doesn't hold a valid ticket #${tokenId}.`, "error");
+    await verifyTicket();
     return;
   }
   await sendTx(contract.methods.markUsed(tokenId), {}, `Ticket #${tokenId} checked in.`);
   await verifyTicket();
-}
-
-async function setSales(eventId, active) {
-  if (!requireConnection()) return;
-  await sendTx(contract.methods.setSalesActive(eventId, active), {}, active ? "Sales resumed." : "Sales paused.");
 }
 
 // Shared helper: send a transaction, show progress, refresh the page data
