@@ -38,7 +38,7 @@ ChainTix is a decentralized application (dApp) for selling and verifying event t
 - **Live stats:** the page header shows events and tickets issued, read from the contract.
 - **On-chain NFT artwork and metadata:** `tokenURI()` generates each ticket's image and details on the blockchain itself, so MetaMask and Etherscan can display the ticket with no server or IPFS needed. The status changes from "Valid" to "Used" after check-in.
 
-![NFT ticket artwork](docs/images/nft-ticket-preview.png)
+![NFT ticket artwork](docs/images/Ticket.png)
 
 ---
 
