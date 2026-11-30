@@ -4,7 +4,7 @@ ChainTix is a decentralized application (dApp) for selling and verifying event t
 
 > Blockchain final project. Group project for the course, deployed on the **Sepolia** Ethereum testnet.
 
-![ChainTix screenshot](docs/images/screenshot.png)
+![ChainTix screenshot](docs/images/homepage.png)
 
 ---
 
