@@ -153,11 +153,11 @@ npm run test:gas          # same, plus gas cost per function
 
 | Member | Role |
 |---|---|
-| _Name 1_ | Smart contract & deployment |
-| _Name 2_ | Web3.js integration |
-| _Name 3_ | Front end (HTML/CSS) & demo |
-| _Name 4_ | Testing & report |
-| _Name 5_ | Presentation & report |
+| CH.Akhil Sampath Vinay | Smart contract, Github Repo & Webste Live |
+| Knazara | Sepolia Deploymment |
+| Neil Castelino | web3.js integration |
+| G.Trisha Reedy| Front end (HTML/CSS) & Demo|
+| N.Sarayu | Presentation & report |
 
 ### Team Git workflow
 1. **Pull** before you start working (`git pull`, or *Fetch/Pull* in GitHub Desktop).
