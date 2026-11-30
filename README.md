@@ -12,7 +12,7 @@ ChainTix is a decentralized application (dApp) for selling and verifying event t
 
 | | |
 |---|---|
-| **Live site** | _add GitHub Pages link here_ |
+| **Live site** | https://akhilsampathvinay.github.io/chaintix-nft-ticketing/ |
 | **Contract address (Sepolia)** |0xea0Bbd0bd46111016d8805DbB6046c40EF28b36b|
 | **Contract on Etherscan** | https://sepolia.etherscan.io/address/0xea0Bbd0bd46111016d8805DbB6046c40EF28b36b |
 | **Demo video** |https://canva.link/dyme16gz3xr6bvu|
