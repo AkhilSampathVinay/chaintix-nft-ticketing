@@ -45,10 +45,16 @@ const SUPPORT_EMAIL = "chaintix.team@example.com";
       $("statsNote").textContent = "Couldn't read the contract. Check the address in app.js.";
     }
   }
-  setInterval(updateStats, 6000);
-  document.addEventListener("click", (e) => {
-    if (e.target.closest("button")) setTimeout(updateStats, 2500);
-  });
+  // Refresh the stats whenever app.js refreshes the page (after connecting
+  // and after every transaction), instead of polling in the background.
+  if (typeof refreshAll === "function") {
+    const originalRefreshAll = refreshAll;
+    // eslint-disable-next-line no-global-assign
+    refreshAll = async function () {
+      await originalRefreshAll();
+      await updateStats();
+    };
+  }
 
   // =====================================================================
   //  2. Ember, the help assistant
